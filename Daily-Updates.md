@@ -85,12 +85,30 @@ So you have to add below line in the app manifest:
 ```
    
 
-After writing the action method when I hit the "Vote"  button, the post request failed giving response as "An unexpected error has occurred". The reason I found was I did not add "SharePointContextFilter" attribute to my action method.
+I had written code to access the list in the action method so I copied the code from Index action to create the SP context and client context. But the SP Context was being returned as null and thus the CreateUserClientContextForSPHost method was failing. A few blogs suggested that I need to put ShrePointContextFilter attribute to my Post Action Method. Two important points that I found ([Check the full blog](http://blogs.msdn.com/b/officeapps/archive/2013/07/09/introducing-mvc-support-for-apps-for-sharepoint.aspx)): 
 
 * The SharePoint Context Filter attribute performs additional processing to get the standard information when redirected from SharePoint to your remote web application, such as Host Web Url.
 It also determines whether the app needs to be redirected to SharePoint for the user to sign in (in case of bookmarks). 
 * You can apply this filter either to the controller or to a view.
 SharePoint Context classes encapsulate all the information from SharePoint so that you can easily create specific contexts for the app web and host web right away and communicate with SharePoint.
 
+BUT, it led to an another error. I got the below response for my post request.
+
+** An unexpected error has occurred.**
+ **Please try again by launching the app installed on your site.**
+
+After a lot of searching and understanding the code of sharepoint context class, I got to know that every POST request must have SPHostURL appended in its query string, which was strange because another project that I was working on in my company (a sharepoint hosted MVC app) did not require that. So I went through the code
+of the SharepointContext.cs of that project (since I was only looking after MVC part of the project I did not know the sharepoint part that well). They had done a very simple thing. In the first GET request they had put the spHostURl in a cookie and made a small change in the GetSPHostUrl method:
+
+
+```
+
+    string spHostUrlString = TokenHelper.EnsureTrailingSlash(httpRequest.QueryString[SPHostUrlKey]);
+
+            if (spHostUrlString == null)
+                spHostUrlString = TokenHelper.EnsureTrailingSlash(httpRequest[SPHostUrlKey]);
+```
+
+They added a fallback code, that if the query string does not have the SPHostURL check a cookie with the same key. Since we already added the SPHostUrl in the cookie in first GET request we'll always have it present for all the posts after that. So the sharepointcontext filter attribute is not needed at all, all we need is these two lines in the GetSPHostUrl method and storing the url in a cookie.
 
 
