@@ -77,7 +77,8 @@ So you have to add below line in the app manifest:
 2. Created the Partial View to display one question at a time
 3. Minor javascripting to show next question
 4. Functionality to submit the user's vote
-   1. Wrote an Ajax post on submit to a "SubmitVote" action method.
+   
+   Wrote an Ajax post on submit to a "SubmitVote" action method.
 
 ```
  [HttpPost]
@@ -112,3 +113,19 @@ of the SharepointContext.cs of that project (since I was only looking after MVC 
 They added a fallback code, that if the query string does not have the SPHostURL check a cookie with the same key. Since we already added the SPHostUrl in the cookie in first GET request we'll always have it present for all the posts after that. So the sharepointcontext filter attribute is not needed at all, all we need is these two lines in the GetSPHostUrl method and storing the url in a cookie.
 
 
+### April 1, 2015
+
+In order to update the Vote count I needed to get the List entery from Survey Answers list for a particular question number and for a particular answer. So I started by writing a 'Caml' query with  a where clause. But it did not work, may be there was something wrong with the query. Since that part was not much of importance at that point, I decided to fetch all the entries and the filter the ListItemCollection by Question number and title in c#, which worked out well. Later when the list is big this could introduce a performance problem. So I will dig into Caml queries in future. I added a ShrePointHelper class to which I added a method to fetch list items given a title. Below is the Code snippet of how I updated the Vote Count. 
+
+```
+  ListItem listItem = items != null  ? items.Where(x => x["QuestionNumber"].ToString() == surveyAnswer.SurveyId
+                                                                       && x["Title"].Equals(surveyAnswer.SelectedAnswer)).FirstOrDefault() : null;
+
+                    if (listItem != null)
+                    {
+                        listItem["VoteCount"] = Convert.ToInt32(listItem["VoteCount"]) + 1;
+                        listItem.Update();
+                        clientContext.ExecuteQuery();
+                    }
+```
+ 
