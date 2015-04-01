@@ -128,4 +128,5 @@ In order to update the Vote count I needed to get the List entery from Survey An
                         clientContext.ExecuteQuery();
                     }
 ```
- 
+
+By the end of this day, I was able to update the vote count in the list and I made successful checkin in the GIT repository. (TODO: diff page: More on GIT branching ) 
