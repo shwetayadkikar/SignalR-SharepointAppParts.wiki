@@ -17,10 +17,14 @@ Decision made : To create a survey poll app in Sharepoint and show the real time
    6. Add an entry in the list (Title => Question, Option => one option on each line)
 4. In the MVC app web, renamed the Home controller as Survey Controller
 5. Created a Survey Model
-`   public string SurveyId { get; set; }
-        public string Question { get; set; }
-        public List<string> Answers { get; set; }
-        public string SelectedAnswer { get; set; }`
+
+
+`       
+            public string SurveyId { get; set; }
+            public string Question { get; set; }
+            public List<string> Answers { get; set; }
+            public string SelectedAnswer { get; set; }
+`
 
 6. Creating the functionality to submit the survey question's answer:
    * After a lot of googling found a way to access the list in the host web	
@@ -41,9 +45,9 @@ Decision made : To create a survey poll app in Sharepoint and show the real time
     This code can be found in many blogs but the important thing to remember here is: **When accessing a list from   Host Web (A list created through an app is in the app web) we need to give the app a permission to "Read" in appmanifest. (put exactly the above lines in app manifest irrespective of any tenanat)**
 
     `
-     <AppPermissionRequests>
+         <AppPermissionRequests>
          <AppPermissionRequest Scope="http://sharepoint/content/sitecollection/web/list" Right="Read"/>
-     </AppPermissionRequests>
+         </AppPermissionRequests>
     `  
 
   * Created the view to display question and give options for answers
@@ -55,11 +59,14 @@ After my lists were created and populated with some test data. I added code to g
 2. User who is installing the app does not know the lists app uses.
 
 After googling for a while I found a solution: 
+
 You have to give the app read/write permission at web scope and not at the list scope. I have given Write permission as we'll need the app to update the vote count column of the list later.
+
 So you have to add below line in the app manifest:
 
-`<AppPermissionRequests AllowAppOnlyPolicy="true">
-    <AppPermissionRequest Scope="http://sharepoint/content/sitecollection/web" Right="Write" />
-  </AppPermissionRequests>`
+
+`    <AppPermissionRequests AllowAppOnlyPolicy="true">
+      <AppPermissionRequest Scope="http://sharepoint/content/sitecollection/web" Right="Write" />
+      </AppPermissionRequests>`
 
 
