@@ -25,7 +25,7 @@ Decision made : To create a survey poll app in Sharepoint and show the real time
             public string SelectedAnswer { get; set; }
 ```
 
-6. Creating the functionality to submit the survey question's answer:
+6. Creating the functionality to show the survey questions to user:
    * After a lot of googling found a way to access the list in the host web	
 	
 				`		List surveyList = clientContext.Web.Lists.GetByTitle("SurveyList");
@@ -70,5 +70,27 @@ So you have to add below line in the app manifest:
          <AppPermissionRequest Scope="http://sharepoint/content/sitecollection/web" Right="Write" />
       </AppPermissionRequests>
 ```
+
+### March 31, 2015
+
+1. Completed the code to fetch the lists and populate the model. 
+2. Created the Partial View to display one question at a time
+3. Minor javascripting to show next question
+4. Functionality to submit the user's vote
+   1. Wrote an Ajax post on submit to a "SubmitVote" action method.
+
+```
+ [HttpPost]
+        public ActionResult SubmitVote(SurveyModel surveyAnswer)
+```
+   
+
+After writing the action method when I hit the "Vote"  button, the post request failed giving response as "An unexpected error has occurred". The reason I found was I did not add "SharePointContextFilter" attribute to my action method.
+
+* The SharePoint Context Filter attribute performs additional processing to get the standard information when redirected from SharePoint to your remote web application, such as Host Web Url.
+It also determines whether the app needs to be redirected to SharePoint for the user to sign in (in case of bookmarks). 
+* You can apply this filter either to the controller or to a view.
+SharePoint Context classes encapsulate all the information from SharePoint so that you can easily create specific contexts for the app web and host web right away and communicate with SharePoint.
+
 
 
