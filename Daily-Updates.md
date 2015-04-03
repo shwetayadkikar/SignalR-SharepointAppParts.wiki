@@ -95,7 +95,8 @@ SharePoint Context classes encapsulate all the information from SharePoint so th
 
 BUT, it led to an another error. I got the below response for my post request.
 
-** An unexpected error has occurred.**
+ ** An unexpected error has occurred.**
+
  **Please try again by launching the app installed on your site.**
 
 After a lot of searching and understanding the code of sharepoint context class, I got to know that every POST request must have SPHostURL appended in its query string, which was strange because another project that I was working on in my company (a sharepoint hosted MVC app) did not require that. So I went through the code
@@ -147,7 +148,7 @@ Added the web app as an app part in sharepoint.
 4. After that I went to the page where I wanted to install the app part and in the Page menu tab, I hit Edit. Then I click on insert and select App Part:
      ![](https://github.com/shwetayadkikar/SignalR-SharepointAppParts/blob/master/Documents/add%20app%20part%20to%20the%20page.PNG)
 
-    There in the list I could see the Client Web part that I added in the sharepoint App. I selected that hit add and Voila! Its added on the page. Hit save to save the page and my web app is rendered in the little Iframe on the page. I could see the main view in that Iframe. The app worked perfectly.
+    There in the list I could see the Client Web part which I added in the sharepoint App (AppPollWebPart). I selected that hit add and Voila! Its added on the page. Hit save to save the page and my web app is rendered in the little Iframe on the page. I could see the main view in that Iframe. The app worked perfectly.
 
 5. Further I made changes in the  appearance of the app part by editing it. Here are the screen caps for that.
 
