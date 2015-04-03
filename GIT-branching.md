@@ -14,3 +14,23 @@ So the check in pattern that I'll follow is:
 4. Publish the new issue branch.
 5. If Issues are not done, Go to 1 Else Go to 6
 6. Merge DEV into Master. (Again do not sync. since Sync will sync up all the branches)
+
+Added New folder for screenshots and other docs in Git:
+1.In order to do this I created the folder inside git repo locally which contained the screenshots. But I did not want to add the folder as a part of the solution. VS git extension does not give me a way me to do that.
+2.So in the VS git extension I went to branches and selected Open command line
+3. Used command to add the folder (folder will be added to current selected branch in VS git extension. Looking for a way to add/commit to a specific branch)
+
+``` git add <foldername>```
+
+4. After this, I could see the folder to add in git extension of Visual studio. So I could commit and push from there or could continue using command line
+
+Command to commit:
+
+``` git commit```
+
+Command to push (specific branch)
+
+``` git push -u master```
+
+
+   
