@@ -129,4 +129,11 @@ In order to update the Vote count I needed to get the List entery from Survey An
                     }
 ```
 
-By the end of this day, I was able to update the vote count in the list and I made successful checkin in the GIT repository. (TODO: diff page: More on GIT branching ) 
+By the end of this day, I was able to update the vote count in the list and I made successful checkin in the GIT repository. 
+
+### April 2, 2015
+
+Added the web app as an app part in sharepoint. 
+
+1. In the solution add a new item in the sharepoint project. Select Office/Sharepoint in the types and then select 
+   'Client Web Part (Host Web)'
