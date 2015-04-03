@@ -21,7 +21,7 @@ Added New folder for screenshots and other docs in Git:
 2. So in the VS git extension I went to branches and selected Open command line
 3. Used command to add the folder (folder will be added to current selected branch in VS git extension. Looking for a way to add/commit to a specific branch)
 
-``` git add <foldername>```
+    ``` git add <foldername>```
 
 4. After this, I could see the folder to add in git extension of Visual studio. So I could commit and push from there or could continue using command line
 
