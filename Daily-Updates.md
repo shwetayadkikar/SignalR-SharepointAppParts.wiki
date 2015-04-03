@@ -135,5 +135,24 @@ By the end of this day, I was able to update the vote count in the list and I ma
 
 Added the web app as an app part in sharepoint. 
 
-1. In the solution add a new item in the sharepoint project. Select Office/Sharepoint in the types and then select 
-   'Client Web Part (Host Web)'
+1. In the solution added a new item in the sharepoint project. Selected Office/Sharepoint in the types and then selected 'Client Web Part (Host Web)' named it as AppPollWebPart
+
+    ![](https://github.com/shwetayadkikar/SignalR-SharepointAppParts/blob/master/Documents/add%20client%20web%20part.PNG)
+
+2. On the next screen set Url for the app part, since I wanted to load Survey controller's View, I put below Url
+
+    ![](https://github.com/shwetayadkikar/SignalR-SharepointAppParts/blob/master/Documents/set%20url%20for%20the%20app%20part.PNG)
+
+3. Then I pressed F5 which re-installed the app with new changes and asked to verify if I 'trust it' again.
+4. After that I went to the page where I wanted to install the app part and in the Page menu tab, I hit Edit. Then I click on insert and select App Part:
+     ![](https://github.com/shwetayadkikar/SignalR-SharepointAppParts/blob/master/Documents/add%20app%20part%20to%20the%20page.PNG)
+
+    There in the list I could see the Client Web part that I added in the sharepoint App. I selected that hit add and Voila! Its added on the page. Hit save to save the page and my web app is rendered in the little Iframe on the page. I could see the main view in that Iframe. The app worked perfectly.
+
+5. Further I made changes in the  appearance of the app part by editing it. Here are the screen caps for that.
+
+   ![](https://github.com/shwetayadkikar/SignalR-SharepointAppParts/blob/master/Documents/edit%20web%20part%20first.PNG)
+
+   ![](https://github.com/shwetayadkikar/SignalR-SharepointAppParts/blob/master/Documents/Edit%20Web%20part.PNG)
+
+   
