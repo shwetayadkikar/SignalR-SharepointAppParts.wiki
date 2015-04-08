@@ -172,11 +172,13 @@ Things done:
 Details.
 
 1. Survey Chart View
-   Used [HighCharts](highcharts.com) to display the pie chart for showing the current votes status. A partial view to display the chart, with a next button on the main view to navigate to the next chart. Nothing major to note here. 
-    * This did not work (which is copied from the site)
+       
+     Used [HighCharts](highcharts.com) to display the pie chart for showing the current votes status. A partial view to display the chart, with a next button on the main view to navigate to the next chart. Nothing major to note here. 
 
-        ``` 
-          $('#container').highcharts  
+   * This did not work (which is copied from the site)
+
+        ```          
+              $('#container').highcharts  
         ```
 
       This did
@@ -187,7 +189,8 @@ Details.
                 renderTo: <theId> }
              })
       ```
-    * Created a new model SurveyChartViewModel to feed the data to Highcharts in the correct format
+
+    *  Created a new model SurveyChartViewModel to feed the data to Highcharts in the correct format
          
       ``` 
          public class SurveyChartViewModel
@@ -206,7 +209,7 @@ Details.
        }
     ```
 
-   * In order to feed the answers list in Json format to the highcharts function used below code:
+   *  In order to feed the answers list in Json format to the highcharts function used below code:
      
      ```   
          data: @Html.Raw(Json.Encode(Model.Answers.ToArray())),
