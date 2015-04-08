@@ -1,4 +1,4 @@
-### March 30th 2015
+### March 30, 2015
 
 Decision made : To create a survey poll app in Sharepoint and show the real time updates to polls in one app part
 	
@@ -157,7 +157,7 @@ Added the web app as an app part in sharepoint.
    ![](https://github.com/shwetayadkikar/SignalR-SharepointAppParts/blob/master/Documents/Edit%20Web%20part.PNG)
 
 
-### 8 April, 2015
+### April 8, 2015
 I have been making commits regularly but haven't had time to write an update. So here goes the update for the last week.
 
 Things done:
@@ -377,7 +377,20 @@ Details:
 
    10. Now if you click on the installed app in 'Apps in Testing', it should navigate to the azure web site and display the app correctly.
 
+4. Created a new separate page in the site collection to add the app parts
+    1. Click on settings icon in right upper corner, select add a page. Follow the wizard
+    2. Follow the steps described above to add the app parts to the page. These app parts are now rendered from the azure website.
 
+5. Created a new user for the sharepoint tenant
+    1. Click on app tray icon in left upper corner and select admin. It opens Office 365 admin center.
+    2. On Right side, in admin shortcuts select create new user. Follow the wizard
+
+6. Added permissions to  allow the new user to access the site collection which has the page for the app parts
+    1. Click on app tray icon in left upper corner and select admin. It opens Office 365 admin center.
+    2. In left section (list) expand Admin and click on sharepoint. It opens SharePoint admin center.
+    3. Select the site collection in which we have added the app parts.
+    4. Click on Owner in tools tray, and select manage administrators.
+    5. Add the newly created user in the administrators
 
 
 
