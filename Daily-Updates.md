@@ -221,10 +221,132 @@ Details:
    
     1. Install the Nuget package Asp .Net SignalR from package manager or from command line
     2. Add an OWIN startup class file:
+        
+       Select Add new Item to project. Then select OWIN Startup Class. Put below code in the Configuration function
+
+    ```
+            app.Map("/signalr", map =>
+            {
+                // Setup the CORS middleware to run before SignalR.
+                // By default this will allow all origins. You can 
+                // configure the set of origins and/or http verbs by
+                // providing a cors options with a different policy.
+                var hubConfiguration = new HubConfiguration
+                {
+                    // You can enable JSONP by uncommenting line below.
+                    // JSONP requests are insecure but some older browsers (and some
+                    // versions of IE) require JSONP to work cross domain
+                    // EnableJSONP = true
+                };
+                // Run the SignalR pipeline. We're not using MapSignalR
+                // since this branch already runs under the "/signalr"
+                // path.
+                map.RunSignalR(hubConfiguration);
+               });
+    ```
+        
     3. Add signalR Hub class:
+
+         Select add new item to the project. Then select **SignalR Hub Class**
+         Add below function in the class. This is a server method in which we call the client method on the all/ specific clients.
+
+    ```
+        public void notifyVotes(string user, SurveyModel data)
+        {
+            Clients.All.showNotifiedVotes(user,data);
+        }
+    ```
+
+     So here _notifyVotes_ is a server method which calls _showNotifiedVotes_ method defined on all clients. 
+
     4. Code for sender
+      
+       The sender needs to call the server method of the hub class with the data that is to be sent to the clients. This is done in a handler that should trigger this broadcast. In our case that would be the Vote button click handler. So here goes the code for that:
+
+    ```
+        $(document).ready(function() {
+	     $.connection.hub.start().done(function () {
+	         $('.submitVote').click(function () {
+	
+
+	         var surveyId = $(".survey:Visible").attr('id');
+	         var currentSurveyDiv = $(".survey#" + surveyId);
+	         var selectedAnswer = $(currentSurveyDiv.find($("input[name='SelectedAnswer']:checked"))).val();
+
+			$.ajax({
+				type: 'POST',
+				data: { SurveyId: surveyId, SelectedAnswer: selectedAnswer },
+				url: "Survey/SubmitVote",
+				success: function (data, textStatus, jqXHR) {
+				   // Call the Send method on the hub.
+				    var theHub = $.connection.theHub;
+					theHub.server.notifyVotes(data.user, data.data);
+				},
+				error: function (jqXHR, textStatus, errorThrown) {
+					console.log('Error: ' + errorThrown);
+				}
+			});
+		});
+            });
+       });
+    ```
+     So we define the handle for submit vote button.Important thing to remember is the handler must be registered after the connection start method of the hub is 'done'   or succeeded. So the jquery click handler is put in the call back function of the start method. As the ajax call that updates the votes in SharePoint list succeeds the server method in the hub is called with the Id of the survey that was updated and the user who updated it. 
+
     5. Code for receiver
+     
+     ```
+          $(document).ready(function() {
+	     $.connection.hub.start();
+          });
+         function showNotifiedVotes(user, data) {
+		//make ajax call to get particular survey chart 
+			var surveyId = data.SurveyId;
+			$.ajax({
+				type: 'GET',
+				data: { SurveyId: surveyId },
+				url: "SurveyChart/GetSurveyChart",
+				success: function (data, textStatus, jqXHR) {
+					$(".surveyChartWrapper#" + surveyId).empty().html(data);
+					$(".surveyChartWrapper:Visible").hide();
+					$(".surveyChartWrapper#" + surveyId).show();
+					var nextSurveyId = parseInt(surveyId) + 1;
+					if ($(".surveyChartWrapper#" + nextSurveyId).length > 0)
+						$("#btnNext").show();
+					else
+						$("#btnNext").hide();
+				},
+				error: function (jqXHR, textStatus, errorThrown) {
+					console.log('Error: ' + errorThrown);
+				}
+			});
+
+	             var encodedMsg = $('<div />').text(user + " just voted for " + data.SelectedAnswer  ).html();
+	             toastr.warning(encodedMsg);
+			
+		
+     ```
+       The receiver's showNotitfiedVotes function is called from the server method of the hub and it re-renders the chart for the corresponding survey Id. Also gives a toastr notification of which user voted for which option. **Be sure to start the hub connection in document.ready event handler.** 
+
     6. combined API for all signalR javascript ops
+       
+       Just to have the signalR code at one place instead of scattering it over the different views, I added one js file SignalR.API.js which has 3 methods.
+       1. initReceiver : contains the receiver's code. Called in doc.ready event handler of the receiver
+       2. initSender: contains the event handler for submit vote button
+       3. startConnection(callback): which starts a connection and accepts a callback function which is called in the 'done' success handler of the start method. Here is how the sender and receiver code look like now:
+   
+       ```
+             //sender (inside doc.ready event handler)
+             SignalR_API.startConnection(SignalR_API.initSender);
+
+            //client (inside doc.ready event handler)
+            SignalR_API.initReceiver();
+            SignalR_API.startConnection();
+       ```
+
+  
+ 
+         
+
       
 
     
