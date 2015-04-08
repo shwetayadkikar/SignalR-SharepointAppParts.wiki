@@ -343,6 +343,48 @@ Details:
             SignalR_API.startConnection();
        ```
 
+3. Deployed the sharepoint app to azure. Here are the steps to do that:
+   
+    1. Create a simple web site (or with the new app services launch lets call it web app) from windows azure portal. Follow [this](http://azure.microsoft.com/en-us/documentation/articles/web-sites-create-deploy/) tutorial's  _How to: Create a web app Using the Azure Portal_ section if you don't already know how to do that.
+
+   2. Download the publish profile from the web app's dashboard.
+   3. In Visual studio, right click the sharepoint app (not the web app) and say Publish
+   4. It opens up 'Publish your app' page. You won't have any Publish profiles the first time so click on New in the Current Profile drop down.
+
+        ![](https://github.com/shwetayadkikar/SignalR-SharepointAppParts/blob/master/Documents/publish%20sharepoint%20app.png)
+
+   5. Import the downloaded publish profile. (here we can create new profile and skip the part above where we created the web app from windows azure portal and downloaded the profile. This wizard would do that on our behalf)
+    
+        ![](https://github.com/shwetayadkikar/SignalR-SharepointAppParts/blob/master/Documents/import%20publish%20profile.PNG)
+    
+   6. Put ClientId and Client Sercret on the next screen (You can generate this from the appregnew.aspx page in sharepoint tenant. But DO NOT CREATE THE APP THERE). and click finish.
+
+        ![](https://github.com/shwetayadkikar/SignalR-SharepointAppParts/blob/master/Documents/put%20clientId%20and%20secret.PNG)
+
+   7. On Azure portal, in the web app created go to the configure tab and add clientID and Client secret in the app settings as azure refers to these config entries and not the web.config.
+
+      ![](https://github.com/shwetayadkikar/SignalR-SharepointAppParts/blob/master/Documents/add%20clientid%20secret%20to%20azure%20site%20app%20setting%20since%20web.config%20is%20not%20read.PNG)
+
+   8. In the 'Publish your App' in visual studio, click on the 'Package the app' which creates a .app file on your local disk
+   9. Install the app on your Sharepoint tenant.
+         1. Go to 'Apps in Testing'
+         2. Add new Item
+               
+            ![](https://github.com/shwetayadkikar/SignalR-SharepointAppParts/blob/master/Documents/add%20new%20app%20to%20apps%20in%20testing%202.png)
+
+         3. Browse to the .app file created in step 8 and select it. 
+         4. Click on Deploy
+
+   10. Now if you click on the installed app in 'Apps in Testing', it should navigate to the azure web site and display the app correctly.
+
+
+
+
+
+   
+
+   
+   
   
  
          
