@@ -169,7 +169,7 @@ Things done:
 5. Created a new user for the sharepoint tenant
 6. Added permissions to  allow the new user to access the site collection which has the page for the app parts
 
-Details.
+Details:
 
 1. Survey Chart View
        
@@ -214,3 +214,17 @@ Details.
      ```   
          data: @Html.Raw(Json.Encode(Model.Answers.ToArray())),
      ```
+
+2. Signal R code for communication between app parts
+
+  There are many tutorials for creating a chat application in MVC using signalR. I wanted to do something similar. I wanted the app part that displays the survey results chart to be updated at the instant someone submits a vote i the other app part.So one app part was the sender and one receiver, unlike a chat app where both the clients act as senders and receivers. Here are the steps to follow to achieve that:
+   
+    1. Install the Nuget package Asp .Net SignalR from package manager or from command line
+    2. Add an OWIN startup class file:
+    3. Add signalR Hub class:
+    4. Code for sender
+    5. Code for receiver
+    6. combined API for all signalR javascript ops
+      
+
+    
