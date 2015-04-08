@@ -156,4 +156,58 @@ Added the web app as an app part in sharepoint.
 
    ![](https://github.com/shwetayadkikar/SignalR-SharepointAppParts/blob/master/Documents/Edit%20Web%20part.PNG)
 
-   
+
+### 8 April, 2015
+I have been making commits regularly but haven't had time to write an update. So here goes the update for the last week.
+
+Things done:
+
+1. Survey Chart View
+2. Signal R coding to notify Updated votes to the survey chart view
+3. Deployed the sharepoint app to azure.
+4. Created a new separate page in the site collection to add the app parts
+5. Created a new user for the sharepoint tenant
+6. Added permissions to  allow the new user to access the site collection which has the page for the app parts
+
+Details.
+
+1. Survey Chart View
+   Used [HighCharts](highcharts.com) to display the pie chart for showing the current votes status. A partial view to display the chart, with a next button on the main view to navigate to the next chart. Nothing major to note here. 
+    * This did not work (which is copied from the site)
+
+        ``` 
+          $('#container').highcharts  
+        ```
+
+      This did
+
+       ```  
+          chart = new Highcharts.Chart({
+            chart: {
+                renderTo: <theId> }
+             })
+      ```
+    * Created a new model SurveyChartViewModel to feed the data to Highcharts in the correct format
+         
+      ``` 
+         public class SurveyChartViewModel
+         {
+            public string SurveyId { get; set; }
+            public string Question { get; set; }
+            public List<AnswerViewModel> Answers { get; set; }
+         }
+
+        public class AnswerViewModel 
+       {
+          public string name { get; set; }
+          public double y { get; set; }
+          public bool sliced { get; set; }
+          public bool selected { get; set; }                  
+       }
+    ```
+
+   * In order to feed the answers list in Json format to the highcharts function used below code:
+     
+     ```   
+         data: @Html.Raw(Json.Encode(Model.Answers.ToArray())),
+     ```
